@@ -198,6 +198,7 @@ setTimeout(function() {
 });
 const stickerInput = document.getElementById('sticker-file-input');
 if (stickerInput) {
+    stickerInput.multiple = true;
     stickerInput.addEventListener('change', async (e) => {
         const files = Array.from(e.target.files);
         if (!files.length) return;
@@ -257,6 +258,7 @@ if (stickerInput) {
 }
 const myStickerQuickUpload = document.getElementById('my-sticker-quick-upload');
 if (myStickerQuickUpload) {
+    myStickerQuickUpload.multiple = true;
     myStickerQuickUpload.addEventListener('change', async (e) => {
         const files = Array.from(e.target.files);
         if (!files.length) return;
