@@ -1321,11 +1321,18 @@ function initComboMenu() {
                 picker.classList.remove('active');
                 const delayRange = settings.replyDelayMax - settings.replyDelayMin;
                 setTimeout(simulateReply, settings.replyDelayMin + Math.random() * delayRange);
-            }, () => {
+                        }, () => {
                 myStickerLibrary.splice(idx, 1);
                 localforage.setItem(getStorageKey('myStickerLibrary'), myStickerLibrary);
                 showNotification('✓ 已删除', 'success');
                 renderMyStickerLibrary();
+
+                // 新增：通知云端删除
+                fetch('https://flashcard-site.yunyu0613.workers.dev/api/emoji/delete', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ url: src, owner: 'me' })
+                }).catch(e => console.warn('云端删除失败:', e));
             });
             grid.appendChild(item);
         });
